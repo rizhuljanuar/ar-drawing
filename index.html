@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AR Drawing — Gambar di layar menggunakan ujung jari telunjuk Anda melalui webcam dengan teknologi Hand Tracking MediaPipe." />
+  <title>AR Drawing — Hand Tracking</title>
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Container utama fullscreen -->
+  <div id="app-container">
+
+    <!-- Elemen video tersembunyi untuk webcam stream -->
+    <video id="webcamVideo" autoplay playsinline></video>
+
+    <!-- Canvas utama — menampilkan webcam + overlay gelap + garis gambar + landmark -->
+    <canvas id="mainCanvas"></canvas>
+
+    <!-- Overlay loading saat model sedang dimuat -->
+    <div id="loadingOverlay">
+      <div class="loading-content">
+        <div class="spinner"></div>
+        <h2>Memuat Model AI...</h2>
+        <p>Harap izinkan akses kamera saat diminta</p>
+      </div>
+    </div>
+
+    <!-- Instruksi singkat di pojok bawah -->
+    <div id="instructions">
+      <div class="key-hint">
+        <kbd>D</kbd>
+        <span>Tahan untuk menggambar</span>
+      </div>
+      <div class="key-hint">
+        <kbd>SPACE</kbd>
+        <span>Hapus semua gambar</span>
+      </div>
+    </div>
+
+    <!-- Status indikator di pojok kiri atas -->
+    <div id="statusBadge">
+      <span class="status-dot"></span>
+      <span id="statusText">Menunggu kamera...</span>
+    </div>
+
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
